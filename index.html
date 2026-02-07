@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Moja Walentynka 💕</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff758f, #ffb3c6);
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 45px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            z-index: 2;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #ff4d6d;
+        }
+
+        p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 14px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        .yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .yes2 {
+            background-color: #ff758f;
+            color: white;
+        }
+
+        #message {
+            margin-top: 25px;
+            font-size: 24px;
+            color: #ff4d6d;
+            display: none;
+        }
+
+        .heart {
+            position: absolute;
+            top: -20px;
+            font-size: 20px;
+            animation: fall linear forwards;
+            color: #ff4d6d;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>💖 Czy uczynisz mnie najszczęśliwszą osobą tego dnia? 💖</h1>
+        <p>
+            Ten dzień byłby o wiele piękniejszy,  
+            gdybyśmy spędzili go razem… 💕  
+            <br><br>
+            Czy zostaniesz moją walentynką?
+        </p>
+        <button class="yes" onclick="answer()">Tak</button>
+        <button class="yes2" onclick="answer()">Jasne że tak</button>
+        <div id="message">🥰 Wiedziałem… moje serce już należy do Ciebie 💘</div>
+    </div>
+
+    <script>
+        function answer() {
+            document.getElementById("message").style.display = "block";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
